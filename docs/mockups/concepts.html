@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-concept="obsidian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth concepts</title>
+<style>
+  :root[data-concept="obsidian"] {
+    --bg: #000; --fg: #f2efe9; --dim: #8a8780; --tile: #0d0d0e; --line: #26262a;
+    --accent: #ffb454; --on-fg: #1a1205; --shadow: none; --radius: 28px;
+    --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; --blur: none;
+  }
+  :root[data-concept="paper"] {
+    --bg: #f4efe6; --fg: #1d1b18; --dim: #7a7368; --tile: #fbf8f2; --line: #e2dacb;
+    --accent: #c2512b; --on-fg: #fff; --shadow: 0 2px 0 #e2dacb, 0 18px 40px -24px #6b5a3c66; --radius: 20px;
+    --display: Fraunces, Georgia, "Times New Roman", serif; --blur: none;
+  }
+  :root[data-concept="aurora"] {
+    --bg: radial-gradient(1200px 800px at 15% 20%, #5b3df5 0%, transparent 60%),
+          radial-gradient(1100px 900px at 85% 80%, #e0457b 0%, transparent 60%),
+          radial-gradient(900px 700px at 70% 10%, #1fb6a6 0%, transparent 55%), #0b0a1c;
+    --fg: #fff; --dim: #ffffffa6; --tile: #ffffff1c; --line: #ffffff33;
+    --accent: #ffffff; --on-fg: #1b1440; --shadow: 0 20px 60px -30px #000a; --radius: 36px;
+    --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; --blur: blur(28px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #1a1a1a; overflow: hidden; }
+  body { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  .switch { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 6px;
+    background: #000c; padding: 6px; border-radius: 999px; }
+  .switch button { font: 600 14px/1 inherit; color: #ccc; background: none; border: 0; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: #fff; color: #000; }
+  .stage { width: 1920px; height: 1080px; position: absolute; top: 50%; left: 50%; transform-origin: center;
+    background: var(--bg); color: var(--fg); display: grid; grid-template-columns: 132px 1fr; }
+  nav { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; border-right: 1px solid var(--line); }
+  nav a { width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center; gap: 0; color: var(--dim); font-size: 15px; font-weight: 600; }
+  nav a svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: -14px; }
+  nav a.active { background: var(--tile); color: var(--fg); box-shadow: var(--shadow); border: 1px solid var(--line); }
+  main { padding: 48px 56px; display: grid; gap: 28px; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: auto 1fr auto; min-height: 0; }
+  .hero { grid-column: 1 / 2; grid-row: 1 / 2; }
+  .clock { font: 300 208px/0.9 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .date { font-size: 34px; color: var(--dim); margin-top: 14px; }
+  .wx { display: flex; align-items: center; gap: 22px; margin-top: 26px; font-size: 30px; line-height: 1.3; white-space: nowrap; }
+  .wx b { font: 500 72px/1 var(--display); }
+  .wx span { color: var(--dim); }
+  .tile { background: var(--tile); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); padding: 30px 32px; position: relative; overflow: hidden; min-height: 0; }
+  .label { font-size: 20px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+  .commute { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 18px; }
+  .route { display: flex; justify-content: space-between; align-items: baseline; }
+  .route .to { font-size: 32px; font-weight: 600; }
+  .route .sub { font-size: 22px; color: var(--dim); margin-top: 4px; }
+  .route .min { font: 500 84px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .route .min small { font-size: 26px; color: var(--dim); margin-left: 6px; }
+  .delay { color: var(--accent); }
+  .rule { height: 1px; background: var(--line); }
+  .music { grid-column: 3; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 22px; }
+  .art { aspect-ratio: 1; border-radius: calc(var(--radius) - 8px); background:
+    conic-gradient(from 210deg at 62% 38%, #ff8a3c, #e0457b, #5b3df5, #1fb6a6, #ffd36b, #ff8a3c); }
+  .track { font: 600 40px/1.1 var(--display); }
+  .artist { font-size: 26px; color: var(--dim); margin-top: 6px; }
+  .bar { height: 8px; border-radius: 8px; background: var(--line); }
+  .bar i { display: block; width: 42%; height: 100%; border-radius: 8px; background: var(--accent); }
+  .transport { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+  .transport button { width: 96px; height: 96px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--fg); display: grid; place-items: center; }
+  .transport button.play { width: 120px; height: 120px; background: var(--accent); color: var(--on-fg); border: 0; }
+  .transport svg { width: 38px; height: 38px; fill: currentColor; }
+  .device { font-size: 22px; color: var(--dim); text-align: center; }
+  .rooms { grid-column: 1 / 3; grid-row: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .room { display: flex; flex-direction: column; justify-content: space-between; min-height: 230px; }
+  .room h3 { font: 600 32px/1.1 var(--display); }
+  .room p { font-size: 22px; color: var(--dim); margin-top: 6px; }
+  .room .pct { font: 500 68px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .room .fill { position: absolute; inset: 0 auto 0 0; background: var(--glow); opacity: .92; }
+  .room.on { background: color-mix(in srgb, var(--glow) 60%, #7a6a55); border-color: transparent; }
+  .room.on > *:not(.fill) { position: relative; color: #1a1205; }
+  .room.on p { color: #1a1205b3; }
+  .room.off .pct { color: var(--dim); }
+  .scenes { grid-column: 1 / 4; grid-row: 3; display: flex; gap: 18px; }
+  .scenes button { flex: 1; height: 104px; border-radius: 999px; border: 1px solid var(--line); background: var(--tile); color: var(--fg);
+    font: 600 28px/1 inherit; box-shadow: var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+  .scenes button.primary { background: var(--accent); color: var(--on-fg); border-color: transparent; }
+</style>
+</head>
+<body>
+<div class="switch" role="group" aria-label="Concept">
+  <button data-c="obsidian" aria-pressed="true">A · Obsidian</button>
+  <button data-c="paper" aria-pressed="false">B · Paper</button>
+  <button data-c="aurora" aria-pressed="false">C · Aurora</button>
+</div>
+
+<div class="stage" id="stage">
+  <nav>
+    <a class="active"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Home</a>
+    <a><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z"/></svg>Lights</a>
+    <a><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Music</a>
+    <a><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.500-7-11.500a7 7 0 0 1 14 0C19 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Traffic</a>
+    <a><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="19" cy="12" r="1.500"/></svg>More</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="clock">7:42</div>
+      <div class="date">Monday, November 30</div>
+      <div class="wx"><b>41°</b><div>Partly cloudy<br><span>High 48° · Rain after 4 pm</span></div></div>
+    </section>
+
+    <section class="tile commute">
+      <div class="label">Commute</div>
+      <div class="route">
+        <div><div class="to">Office</div><div class="sub delay">+6 min · slow on I-90</div></div>
+        <div class="min">34<small>min</small></div>
+      </div>
+      <div class="rule"></div>
+      <div class="route">
+        <div><div class="to">School</div><div class="sub">Usual traffic</div></div>
+        <div class="min">12<small>min</small></div>
+      </div>
+    </section>
+
+    <section class="tile music">
+      <div class="label">Now playing</div>
+      <div class="art"></div>
+      <div><div class="track">Morning Light</div><div class="artist">Example Artist</div></div>
+      <div class="bar"><i></i></div>
+      <div class="transport">
+        <button aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="device">Kitchen speaker</div>
+    </section>
+
+    <section class="rooms">
+      <div class="tile room on" style="--glow:#ffd9a0"><i class="fill" style="width:80%"></i><div><h3>Living room</h3><p>4 lights · Relax</p></div><div class="pct">80%</div></div>
+      <div class="tile room on" style="--glow:#fff1d6"><i class="fill" style="width:55%"></i><div><h3>Kitchen</h3><p>3 lights · Bright</p></div><div class="pct">55%</div></div>
+      <div class="tile room off"><div><h3>Bedroom</h3><p>2 lights</p></div><div class="pct">Off</div></div>
+      <div class="tile room off"><div><h3>Office</h3><p>2 lights · 1 plug</p></div><div class="pct">Off</div></div>
+    </section>
+
+    <section class="scenes">
+      <button>Good morning</button>
+      <button>Leaving</button>
+      <button>Movie</button>
+      <button>All off</button>
+      <button class="primary">Goodnight</button>
+    </section>
+  </main>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  addEventListener('resize', fit); fit();
+  document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
+    document.documentElement.dataset.concept = b.dataset.c;
+    document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>
+</body>
+</html>

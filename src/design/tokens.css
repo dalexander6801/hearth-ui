@@ -1,0 +1,107 @@
+/*
+  Design tokens. A theme is a set of custom properties on :root[data-theme]; components only ever
+  read the properties, so adding a theme means adding one block here.
+
+  Dusk: deep blue-green with film grain; every card has its own muted colour.
+  Loam: dark moss with a woven texture; cards share one material and colour lives in the numerals.
+*/
+
+:root {
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --text: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --on-solid: #1d2420;
+  --glow: #ffd98a;
+  --glow-ink: #3a2c10;
+  --hairline: #ffffff2b;
+  --well: #0000002e;
+}
+
+:root[data-theme='dusk'] {
+  --stage:
+    radial-gradient(900px 700px at 8% 0%, #2f5a63 0%, transparent 60%),
+    radial-gradient(1000px 800px at 100% 100%, #5b3350 0%, transparent 60%),
+    radial-gradient(700px 600px at 60% 30%, #3b3a2a 0%, transparent 60%), #17222b;
+  --fg: #f4ebdc;
+  --rail: #f4ebdc8c;
+  --radius: 26px;
+  --display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --grain-opacity: 0.55;
+  --card-shadow: 0 18px 34px -18px #000c, inset 0 1px 0 #ffffff26;
+}
+
+:root[data-theme='dusk'] .card {
+  background: radial-gradient(
+    130% 130% at 0% 0%,
+    color-mix(in srgb, var(--c), #fff 16%),
+    var(--c) 50%,
+    color-mix(in srgb, var(--c), #000 26%)
+  );
+  color: var(--ink, var(--fg));
+  --numeral: inherit;
+  --hole: var(--c);
+}
+
+:root[data-theme='loam'] {
+  --stage:
+    repeating-linear-gradient(0deg, #ffffff0a 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, #0000002e 0 1px, transparent 1px 4px),
+    radial-gradient(1200px 900px at 20% 10%, #3d4a36 0%, transparent 65%), #262d24;
+  --fg: #efe6d2;
+  --rail: #efe6d280;
+  --radius: 18px;
+  --display: Georgia, 'Times New Roman', serif;
+  --grain-opacity: 0.7;
+  --card-shadow: 0 16px 28px -14px #000d, inset 0 1px 0 #ffffff24, inset 0 -3px 0 #00000040;
+}
+
+:root[data-theme='loam'] .card {
+  background:
+    repeating-linear-gradient(45deg, #ffffff07 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, #3a4435, #2b3329);
+  color: var(--fg);
+  --numeral: var(--a);
+  --hole: #2f382c;
+}
+
+/* Each kind of card: --c is its colour in Dusk, --a its accent in Loam, --ink an optional dark text colour. */
+[data-card='commute'] {
+  --c: #b4553c;
+  --a: #ff9d7a;
+}
+[data-card='calendar'],
+[data-card='tomorrow'] {
+  --c: #27425c;
+  --a: #8fc1f0;
+}
+[data-card='weather'] {
+  --c: #c99a45;
+  --a: #f0c36a;
+  --ink: #2a1f0c;
+}
+[data-card='climate'],
+[data-card='plugs'] {
+  --c: #5d7f6c;
+  --a: #9fd0b0;
+}
+[data-card='door'] {
+  --c: #5a3d58;
+  --a: #d7a6e0;
+}
+[data-card='timers'],
+[data-card='system'] {
+  --c: #3a4a5c;
+  --a: #9cc4ee;
+}
+[data-card='lights'] {
+  --c: #8a6a3a;
+  --a: #ffd98a;
+}
+[data-card='music'] {
+  --c: #6d2f52;
+  --a: #ff9cc8;
+}
+[data-card='routines'],
+[data-card='traffic'] {
+  --c: #2f5d63;
+  --a: #8fd6dc;
+}

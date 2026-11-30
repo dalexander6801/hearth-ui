@@ -28,7 +28,7 @@
   body { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
   .switch { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 6px;
     background: #000c; padding: 6px; border-radius: 999px; }
-  .switch button { font: 600 14px/1 inherit; color: #ccc; background: none; border: 0; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  .switch button { font-family: inherit; font-size: 14px; font-weight: 600; color: #ccc; background: none; border: 0; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
   .switch button[aria-pressed="true"] { background: #fff; color: #000; }
   .stage { width: 1920px; height: 1080px; position: absolute; top: 50%; left: 50%; transform-origin: center;
     background: var(--bg); color: var(--fg); display: grid; grid-template-columns: 132px 1fr; }
@@ -78,7 +78,7 @@
   .room.off .pct { color: var(--dim); }
   .scenes { grid-column: 1 / 4; grid-row: 3; display: flex; gap: 18px; }
   .scenes button { flex: 1; height: 104px; border-radius: 999px; border: 1px solid var(--line); background: var(--tile); color: var(--fg);
-    font: 600 28px/1 inherit; box-shadow: var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+    font-family: inherit; font-size: 28px; font-weight: 600; box-shadow: var(--shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
   .scenes button.primary { background: var(--accent); color: var(--on-fg); border-color: transparent; }
 </style>
 </head>

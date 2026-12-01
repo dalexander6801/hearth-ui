@@ -652,3 +652,8 @@ button {
 .idle.night .idle-body {
   opacity: 0.55;
 }
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

@@ -146,6 +146,7 @@ export function createDemoState(now: Date): HomeState {
         { id: 'bedroom', name: 'Bedroom', kind: 'speaker', active: false },
         { id: 'phone', name: 'Phone', kind: 'phone', active: false },
       ],
+      disallowed: [],
     },
     weather: {
       current: {

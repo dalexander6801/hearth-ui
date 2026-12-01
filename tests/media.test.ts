@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { MediaState } from '../src/api/types.ts'
 import { formatDuration } from '../src/state/clock.ts'
-import { hueFor, progressFraction, progressNow } from '../src/state/media.ts'
+import { allows, hueFor, progressFraction, progressNow } from '../src/state/media.ts'
 
 const sampledAt = Date.parse('2026-11-30T12:00:00Z')
 const media = (overrides: Partial<MediaState> = {}): MediaState => ({
@@ -13,6 +13,7 @@ const media = (overrides: Partial<MediaState> = {}): MediaState => ({
   shuffle: false,
   repeat: 'off',
   devices: [],
+  disallowed: [],
   ...overrides,
 })
 
@@ -59,5 +60,13 @@ describe('formatDuration', () => {
     expect(formatDuration(5)).toBe('0:05')
     expect(formatDuration(3725)).toBe('1:02:05')
     expect(formatDuration(-4)).toBe('0:00')
+  })
+})
+
+describe('allows', () => {
+  it('refuses only the controls the player disallows', () => {
+    expect(allows(media({ disallowed: ['previous'] }), 'previous')).toBe(false)
+    expect(allows(media({ disallowed: ['previous'] }), 'next')).toBe(true)
+    expect(allows(media(), 'previous')).toBe(true)
   })
 })

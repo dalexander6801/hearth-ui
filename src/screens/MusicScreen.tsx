@@ -4,7 +4,7 @@ import { Art, Bar, Card, Label, Press } from '../components/ui.tsx'
 import { useSlide } from '../components/useSlide.ts'
 import { formatDuration, useTick } from '../state/clock.ts'
 import { house } from '../state/commands.ts'
-import { progressFraction, progressNow } from '../state/media.ts'
+import { allows, progressFraction, progressNow } from '../state/media.ts'
 
 function Volume({ volume }: { volume: number }) {
   const { handlers, preview } = useSlide({
@@ -68,6 +68,7 @@ export function MusicScreen({ home }: { home: HomeState }) {
               <Press
                 className="round lg"
                 label="Previous track"
+                disabled={!allows(media, 'previous')}
                 onPress={() => house.media('previous')}
               >
                 <PreviousIcon />
@@ -75,11 +76,17 @@ export function MusicScreen({ home }: { home: HomeState }) {
               <Press
                 className="round solid xl"
                 label={media.isPlaying ? 'Pause' : 'Play'}
+                disabled={!allows(media, media.isPlaying ? 'pause' : 'play')}
                 onPress={() => house.media(media.isPlaying ? 'pause' : 'play')}
               >
                 {media.isPlaying ? <PauseIcon /> : <PlayIcon />}
               </Press>
-              <Press className="round lg" label="Next track" onPress={() => house.media('next')}>
+              <Press
+                className="round lg"
+                label="Next track"
+                disabled={!allows(media, 'next')}
+                onPress={() => house.media('next')}
+              >
                 <NextIcon />
               </Press>
             </div>
@@ -102,7 +109,7 @@ export function MusicScreen({ home }: { home: HomeState }) {
           ))}
           {media.devices.length === 0 && <div className="s">No speakers found</div>}
         </div>
-        <div className="s wrap">Playlists and search arrive once Spotify is connected.</div>
+        <div className="s wrap">Your playlists come in a later update.</div>
       </Card>
     </div>
   )

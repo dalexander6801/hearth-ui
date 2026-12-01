@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import type { CSSProperties, ReactNode } from 'react'
 import type { MediaState, Track } from '../api/types.ts'
 import { house } from '../state/commands.ts'
-import { hueFor } from '../state/media.ts'
+import { allows, hueFor } from '../state/media.ts'
 import { NextIcon, PauseIcon, PlayIcon, PreviousIcon } from './icons.tsx'
 
 /** The colour family a card belongs to; see the [data-card] rules in design/tokens.css. */
@@ -59,6 +59,8 @@ export function Press(props: {
   current?: boolean
   /** For on/off buttons: announces the state to assistive tech. */
   pressed?: boolean
+  /** Shown dimmed and ignores presses. */
+  disabled?: boolean
   onPress: () => void
   children?: ReactNode
 }) {
@@ -70,7 +72,8 @@ export function Press(props: {
       aria-label={props.label}
       aria-current={props.current ? 'page' : undefined}
       aria-pressed={props.pressed}
-      whileTap={{ scale: 0.94 }}
+      disabled={props.disabled}
+      whileTap={props.disabled ? undefined : { scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 600, damping: 30 }}
       // Cards that hold a button may also listen for drags; a press on the button is not one.
       onPointerDown={(event) => event.stopPropagation()}
@@ -120,17 +123,28 @@ export function Transport(props: { media: MediaState; large?: boolean }) {
   const { media, large } = props
   return (
     <div className="row">
-      <Press className="round" label="Previous track" onPress={() => house.media('previous')}>
+      <Press
+        className="round"
+        label="Previous track"
+        disabled={!allows(media, 'previous')}
+        onPress={() => house.media('previous')}
+      >
         <PreviousIcon />
       </Press>
       <Press
         className={large ? 'round solid lg' : 'round solid'}
         label={media.isPlaying ? 'Pause' : 'Play'}
+        disabled={!allows(media, media.isPlaying ? 'pause' : 'play')}
         onPress={() => house.media(media.isPlaying ? 'pause' : 'play')}
       >
         {media.isPlaying ? <PauseIcon /> : <PlayIcon />}
       </Press>
-      <Press className="round" label="Next track" onPress={() => house.media('next')}>
+      <Press
+        className="round"
+        label="Next track"
+        disabled={!allows(media, 'next')}
+        onPress={() => house.media('next')}
+      >
         <NextIcon />
       </Press>
     </div>

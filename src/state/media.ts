@@ -1,4 +1,4 @@
-import type { MediaState } from '../api/types.ts'
+import type { MediaAction, MediaState } from '../api/types.ts'
 
 /**
  * Where playback is right now. The backend only samples the position every second or two, so the
@@ -8,6 +8,11 @@ export function progressNow(media: MediaState, nowMs: number): number {
   if (!media.track) return 0
   const elapsed = media.isPlaying ? Math.max(0, nowMs - new Date(media.progressAt).getTime()) : 0
   return Math.min(media.track.durationMs, Math.max(0, media.progressMs + elapsed))
+}
+
+/** Whether the player will take this control now; the panel dims the ones it won't. */
+export function allows(media: MediaState, action: MediaAction): boolean {
+  return !media.disallowed.includes(action)
 }
 
 /** 0 to 1. */

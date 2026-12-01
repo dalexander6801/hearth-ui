@@ -73,6 +73,8 @@ export interface MediaState {
   shuffle: boolean
   repeat: 'off' | 'all' | 'one'
   devices: MediaDevice[]
+  /** Controls the player won't take right now, e.g. going back within a podcast episode. */
+  disallowed: MediaAction[]
 }
 
 /** WMO weather interpretation code, as Open-Meteo reports it. */

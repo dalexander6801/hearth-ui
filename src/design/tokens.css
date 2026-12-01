@@ -14,6 +14,9 @@
   --glow-ink: #3a2c10;
   --hairline: #ffffff2b;
   --well: #0000002e;
+  /* Commute routes on the traffic map, in both themes. */
+  --route-1: #ff9d7a;
+  --route-2: #8fc1f0;
 }
 
 :root[data-theme='dusk'] {

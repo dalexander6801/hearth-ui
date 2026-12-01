@@ -657,3 +657,54 @@ button:disabled {
   opacity: 0.35;
   cursor: default;
 }
+
+/* Traffic map: TomTom tiles through hearth-services, drawn by MapLibre. */
+.traffic-map {
+  position: relative;
+  flex: 1;
+  margin-top: 16px;
+  border-radius: calc(var(--radius) - 8px);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+/* More specific than MapLibre's own .maplibregl-map { position: relative }, which would collapse it. */
+.traffic-map .traffic-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+.traffic-map-credit {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 18px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--well);
+  color: var(--fg);
+  opacity: 0.8;
+}
+.traffic-map-legend {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: flex;
+  gap: 10px;
+}
+.traffic-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--well);
+  color: var(--fg);
+}
+.traffic-map-legend span::before {
+  content: '';
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--swatch);
+}

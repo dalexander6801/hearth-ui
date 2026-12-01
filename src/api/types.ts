@@ -90,6 +90,11 @@ export interface WeatherState {
   headline: string
 }
 
+export interface LatLon {
+  lat: number
+  lon: number
+}
+
 export interface CommuteRoute {
   id: string
   name: string
@@ -98,6 +103,14 @@ export interface CommuteRoute {
   delayMinutes: number
   /** Short reason or status, e.g. "Usual traffic". */
   note: string
+  /** The route's outline for the map, simplified to a few dozen points; empty when unknown. */
+  path: LatLon[]
+}
+
+/** Answer to GET /api/map: whether map tiles are available, and where to centre the map when no route is shown. */
+export interface MapInfo {
+  available: boolean
+  center: LatLon
 }
 
 export interface CommuteState {
@@ -199,6 +212,8 @@ export type SliceName = keyof HomeState
 //   DELETE /api/timers/{id}
 //   POST   /api/routines/{id}/run
 //   GET    /api/state                  HomeState
+//   GET    /api/map                    MapInfo
+//   GET    /api/map/tiles/{base|traffic}/{z}/{x}/{y}.png   512 px map tiles, fetched by the backend so the key stays there
 
 /** Any subset; omitted fields are left alone. A brightness with a scene recalls the scene at that brightness. */
 export interface RoomCommand {

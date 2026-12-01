@@ -172,6 +172,7 @@ export function createDemoState(now: Date): HomeState {
           typicalMinutes: 19,
           delayMinutes: 5,
           note: 'Slow on the expressway',
+          path: [],
         },
         {
           id: 'boulders',
@@ -180,6 +181,7 @@ export function createDemoState(now: Date): HomeState {
           typicalMinutes: 17,
           delayMinutes: 0,
           note: 'Usual traffic',
+          path: [],
         },
       ],
       leaveBy: '8:05',

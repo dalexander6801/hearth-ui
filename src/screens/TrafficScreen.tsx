@@ -38,8 +38,7 @@ export function TrafficScreen({ home }: { home: HomeState }) {
               The live traffic map goes here
             </div>
             <div className="s wrap" style={{ marginTop: 10, fontSize: 22 }}>
-              It arrives with the TomTom key: routes and traffic flow drawn on a map styled to match
-              the theme.
+              Coming next: your routes and live traffic flow on a map styled to match the theme.
             </div>
           </div>
         </div>

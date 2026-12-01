@@ -17,16 +17,18 @@ Open http://localhost:5177. The panel is drawn at 1920×1080 and scaled to fit t
 - **Without the backend:** add `?mock` to the URL, or set `VITE_MOCK=1`. The panel runs on a simulated house in the browser: every control works, music advances, timers count down. If the backend can't be reached within three seconds the panel falls back to this on its own, shows a "Demo data" badge, and keeps trying to connect.
 - **Another time of day:** add `?time=HH:MM`, for example http://localhost:5177/?mock&time=19:42. The Home board changes through the day, so this is how to see the evening board at noon.
 - **A particular screen or theme:** add `?screen=lights` (or `music`, `traffic`, `more`) and `?theme=loam`. Handy for screenshots.
+- **The idle screen:** add `?idle` to open on it. Otherwise it appears after two minutes without a touch.
 
 ## What's here
 
-| Screen  | What it does                                                                                                                                                                                                            |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Home    | A 5×3 board of mixed cards that reshuffles through the day. Mornings lead with the commute, weather and calendar; evenings with music, the rooms and routines. The commute card only appears inside the commute window. |
-| Lights  | Every room. Tap a room to toggle it, slide a finger across it to dim, tap a scene to recall it. Plugs are here too.                                                                                                     |
-| Music   | Now playing, transport, volume, and which speaker to play on.                                                                                                                                                           |
-| Traffic | Commute times. The live map arrives with the TomTom key.                                                                                                                                                                |
-| More    | Timers, upcoming events, integration status, theme (Dusk or Loam), and a screen-clean mode that ignores touch for 30 seconds.                                                                                           |
+| Screen  | What it does                                                                                                                                                                                                                                             |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home    | A 5×3 board of mixed cards that reshuffles through the day. Mornings lead with the commute, weather and calendar; evenings with music, the rooms and routines. The commute card only appears inside the commute window.                                  |
+| Lights  | Every room. Tap a room to toggle it, slide a finger across it to dim, tap a scene to recall it. Plugs are here too.                                                                                                                                      |
+| Music   | Now playing, transport, volume, and which speaker to play on.                                                                                                                                                                                            |
+| Traffic | Commute times. The live map arrives with the TomTom key.                                                                                                                                                                                                 |
+| More    | Timers, upcoming events, integration status, theme (Dusk or Loam), and a screen-clean mode that ignores touch for 30 seconds.                                                                                                                            |
+| Idle    | After two minutes without a touch: a large clock, the weather, the next event, a running timer and what is playing. It shifts a few pixels each minute against burn-in and dims at night. The touch that wakes it returns to Home and does nothing else. |
 
 ## Structure
 

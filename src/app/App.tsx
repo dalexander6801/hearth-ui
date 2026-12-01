@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { HomeIcon, LightIcon, MoreIcon, MusicIcon, TrafficIcon } from '../components/icons.tsx'
 import { Press } from '../components/ui.tsx'
 import { HomeScreen } from '../screens/home/HomeScreen.tsx'
+import { IdleScreen } from '../screens/IdleScreen.tsx'
 import { periodFor } from '../screens/home/layout.ts'
 import { LightsScreen } from '../screens/LightsScreen.tsx'
 import { MoreScreen } from '../screens/MoreScreen.tsx'
@@ -11,6 +12,7 @@ import { MusicScreen } from '../screens/MusicScreen.tsx'
 import { TrafficScreen } from '../screens/TrafficScreen.tsx'
 import { displayNow } from '../state/clock.ts'
 import { connect } from '../state/connection.ts'
+import { useIdle } from '../state/idle.ts'
 import { useStore, type ScreenName } from '../state/store.ts'
 
 const STAGE = { width: 1920, height: 1080 }
@@ -57,6 +59,7 @@ export function App() {
   const setScreen = useStore((store) => store.setScreen)
   const scale = useStageScale()
   const clean = useScreenClean()
+  const idle = useIdle()
 
   useEffect(() => connect(), [])
   useEffect(() => {
@@ -106,6 +109,18 @@ export function App() {
 
       {connection === 'demo' && <div className="badge">Demo data</div>}
       {connection === 'reconnecting' && <div className="badge">Reconnecting…</div>}
+
+      <AnimatePresence>
+        {idle.idle && home && (
+          <IdleScreen
+            home={home}
+            onWake={() => {
+              idle.wake()
+              setScreen('home')
+            }}
+          />
+        )}
+      </AnimatePresence>
 
       {clean.secondsLeft > 0 && (
         <div className="overlay">

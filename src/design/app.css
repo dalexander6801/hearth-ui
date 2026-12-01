@@ -594,3 +594,61 @@ button {
 .room-tile.off {
   opacity: 0.72;
 }
+
+/* Idle screen: the theme's own backdrop, nothing to tap. */
+.idle {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: var(--stage);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+}
+.idle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  mix-blend-mode: soft-light;
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+}
+.idle-body {
+  position: relative;
+  width: 1500px;
+}
+.idle .clock {
+  font-size: 300px;
+}
+.idle .clock small {
+  font-size: 64px;
+}
+.idle-date {
+  font: 400 48px/1.2 var(--display);
+  opacity: 0.75;
+  margin-top: 24px;
+}
+.idle-facts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 88px;
+  padding-top: 40px;
+  border-top: 1px solid var(--hairline);
+}
+.idle-facts .big {
+  font-size: 64px;
+}
+.idle-facts .t {
+  font-size: 28px;
+  margin-top: 12px;
+}
+.idle-facts .s {
+  font-size: 22px;
+  margin-top: 6px;
+}
+.idle.night .idle-body {
+  opacity: 0.55;
+}

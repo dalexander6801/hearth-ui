@@ -198,7 +198,7 @@ export type SliceName = keyof HomeState
 //   POST   /api/routines/{id}/run
 //   GET    /api/state                  HomeState
 
-/** Any subset; omitted fields are left alone. */
+/** Any subset; omitted fields are left alone. A brightness with a scene recalls the scene at that brightness. */
 export interface RoomCommand {
   on?: boolean
   brightness?: number

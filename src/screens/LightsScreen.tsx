@@ -5,7 +5,7 @@ import { house } from '../state/commands.ts'
 import { roomsOn } from '../state/reducers.ts'
 
 /** Tap toggles the room; sliding a finger across the tile sets its brightness. */
-function RoomTile({ room }: { room: Room }) {
+function RoomTile({ room, tall }: { room: Room; tall: boolean }) {
   const { handlers, preview } = useSlide({
     onTap: () => house.room(room.id, { on: !room.on }),
     onSet: (fraction) =>
@@ -17,7 +17,7 @@ function RoomTile({ room }: { room: Room }) {
   const scene = room.scenes.find((candidate) => candidate.id === room.activeSceneId)
   return (
     <section
-      className={lit ? 'card room-tile' : 'card room-tile off'}
+      className={`card room-tile${lit ? '' : ' off'}${tall ? ' tall' : ''}`}
       data-card="lights"
       {...handlers}
     >
@@ -32,8 +32,9 @@ function RoomTile({ room }: { room: Room }) {
         </div>
       </div>
       <div className="big">{lit ? `${brightness}%` : 'Off'}</div>
-      <div className="row" style={{ gap: 10 }}>
-        {room.scenes.slice(0, 3).map((candidate) => (
+      {/* Every scene, wrapped; whole chips that do not fit are hidden rather than cut off. */}
+      <div className="scene-chips">
+        {room.scenes.map((candidate) => (
           <Press
             key={candidate.id}
             className={room.on && candidate.id === room.activeSceneId ? 'pill on' : 'pill'}
@@ -49,6 +50,9 @@ function RoomTile({ room }: { room: Room }) {
 
 export function LightsScreen({ home }: { home: HomeState }) {
   const anyOn = roomsOn(home) > 0
+  const rooms = home.lights.rooms.slice(0, 7)
+  // With three rooms or fewer, each tile takes a whole column, which leaves room for every scene.
+  const tall = rooms.length <= 3
   return (
     <>
       <div className="screen-head">
@@ -67,10 +71,10 @@ export function LightsScreen({ home }: { home: HomeState }) {
           gridTemplateRows: 'repeat(2, minmax(0, 1fr))',
         }}
       >
-        {home.lights.rooms.slice(0, 7).map((room) => (
-          <RoomTile key={room.id} room={room} />
+        {rooms.map((room) => (
+          <RoomTile key={room.id} room={room} tall={tall} />
         ))}
-        <Card kind="plugs">
+        <Card kind="plugs" h={tall ? 2 : 1}>
           <Label aside={`${home.plugs.plugs.filter((plug) => plug.on).length} on`}>Plugs</Label>
           <div className="list grow" style={{ marginTop: 12 }}>
             {home.plugs.plugs.map((plug) => (

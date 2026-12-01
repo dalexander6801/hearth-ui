@@ -516,6 +516,30 @@ button {
 .room-tile.off .big {
   opacity: 0.5;
 }
+.room-tile.tall {
+  grid-row: span 2;
+  justify-content: flex-start;
+}
+.room-tile.tall .big {
+  margin-top: 48px;
+}
+.room-tile.tall .scene-chips {
+  margin-top: auto;
+}
+.scene-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+  max-height: 64px;
+  overflow: hidden;
+}
+.room-tile.tall .scene-chips {
+  max-height: calc(4 * 64px + 3 * 10px);
+}
+.scene-chips .pill {
+  white-space: nowrap;
+}
 
 /* Status */
 .badge {

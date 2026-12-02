@@ -708,3 +708,197 @@ button:disabled {
   border-radius: 3px;
   background: var(--swatch);
 }
+
+/* Emoji pictures (weather, what to wear, trivia). The Pi needs fonts-noto-color-emoji for these. */
+.emoji {
+  font-family: 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Weather screen */
+.fc-hours {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+  align-items: end;
+  text-align: center;
+  margin-top: 20px;
+  min-height: 0;
+}
+.fc-hours > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.fc-hours .fc-icon {
+  font-size: 48px;
+}
+.fc-hours b {
+  font: 500 36px/1 var(--display);
+  color: var(--numeral);
+}
+.fc-hours i {
+  width: 100%;
+  max-width: 64px;
+  border-radius: 14px;
+  background: currentColor;
+  opacity: 0.25;
+}
+.fc-hours .wet i {
+  opacity: 0.55;
+}
+.fc-when {
+  font-size: 22px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.fc-rain {
+  font-size: 20px;
+  font-weight: 600;
+  min-height: 26px;
+  opacity: 0.8;
+}
+.fc-days {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  min-height: 0;
+}
+.fc-days > div {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 200px 64px minmax(0, 1fr) 70px minmax(0, 1.2fr) 70px;
+  align-items: center;
+  gap: 18px;
+}
+.fc-days .fc-icon {
+  font-size: 46px;
+}
+.fc-days b {
+  font: 500 34px/1 var(--display);
+  color: var(--numeral);
+  text-align: right;
+}
+.fc-days .fc-low {
+  opacity: 0.7;
+}
+.fc-range {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--well);
+}
+.fc-range i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 7px;
+  background: currentColor;
+  opacity: 0.75;
+}
+.wear {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+.wear > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: center;
+}
+.wear .emoji {
+  grid-row: span 2;
+  font-size: 54px;
+  text-align: center;
+}
+
+/* Trivia */
+.trivia-topics {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.card.tile-card {
+  padding: 0;
+}
+.tile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  font: 600 32px/1.15 var(--text);
+  text-align: center;
+  padding: 20px;
+}
+.tile .emoji {
+  font-size: 110px;
+}
+.trivia-q {
+  font: 600 50px/1.15 var(--display);
+  letter-spacing: -0.01em;
+}
+.burst {
+  position: absolute;
+  right: 8%;
+  top: 4%;
+  font-size: 150px;
+}
+.answer {
+  flex: 1;
+  min-height: 120px;
+  border-radius: var(--radius);
+  background: var(--well);
+  box-shadow: inset 0 0 0 2px var(--hairline);
+  font: 600 52px/1.1 var(--display);
+  text-align: center;
+  padding: 0 24px;
+  transition: opacity 0.2s;
+}
+.answer.right {
+  background: var(--right);
+  color: var(--right-ink);
+  box-shadow: none;
+}
+.answer.wrong {
+  opacity: 0.6;
+  box-shadow: inset 0 0 0 4px var(--wrong);
+}
+.answer.faded {
+  opacity: 0.35;
+}
+.card.trivia-feedback {
+  flex: none;
+  height: 250px;
+  gap: 12px;
+}
+.big-pill {
+  min-height: 84px;
+  font-size: 28px;
+  padding: 0 40px;
+}
+.pips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pip {
+  font-size: 24px;
+}
+.pip.dot-miss,
+.pip.dot-todo {
+  width: 14px;
+  height: 14px;
+  margin: 0 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pip.dot-todo {
+  opacity: 0.3;
+}

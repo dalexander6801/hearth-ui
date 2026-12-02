@@ -20,6 +20,7 @@ export type CardKind =
   | 'music'
   | 'routines'
   | 'traffic'
+  | 'trivia'
 
 export function Card(props: {
   kind?: CardKind

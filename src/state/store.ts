@@ -3,7 +3,7 @@ import type { HomeState, SliceName } from '../api/types.ts'
 
 export type ConnectionStatus = 'connecting' | 'live' | 'reconnecting' | 'demo'
 export type ThemeName = 'dusk' | 'loam'
-export type ScreenName = 'home' | 'lights' | 'music' | 'traffic' | 'more'
+export type ScreenName = 'home' | 'lights' | 'music' | 'weather' | 'traffic' | 'trivia' | 'more'
 
 interface Store {
   /** Null until the first snapshot arrives. */
@@ -32,7 +32,7 @@ function savedTheme(): ThemeName {
   }
 }
 
-const SCREENS: ScreenName[] = ['home', 'lights', 'music', 'traffic', 'more']
+const SCREENS: ScreenName[] = ['home', 'lights', 'music', 'weather', 'traffic', 'trivia', 'more']
 
 /** `?screen=` and `?theme=` open the panel on a given screen or theme, for previews and screenshots. */
 function urlParam(name: string): string | null {

@@ -1,7 +1,15 @@
 import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import { HomeIcon, LightIcon, MoreIcon, MusicIcon, TrafficIcon } from '../components/icons.tsx'
+import {
+  HomeIcon,
+  LightIcon,
+  MoreIcon,
+  MusicIcon,
+  TrafficIcon,
+  TriviaIcon,
+  WeatherIcon,
+} from '../components/icons.tsx'
 import { Press } from '../components/ui.tsx'
 import { HomeScreen } from '../screens/home/HomeScreen.tsx'
 import { IdleScreen } from '../screens/IdleScreen.tsx'
@@ -10,6 +18,8 @@ import { LightsScreen } from '../screens/LightsScreen.tsx'
 import { MoreScreen } from '../screens/MoreScreen.tsx'
 import { MusicScreen } from '../screens/MusicScreen.tsx'
 import { TrafficScreen } from '../screens/TrafficScreen.tsx'
+import { TriviaScreen } from '../screens/TriviaScreen.tsx'
+import { WeatherScreen } from '../screens/WeatherScreen.tsx'
 import { displayNow } from '../state/clock.ts'
 import { connect } from '../state/connection.ts'
 import { useIdle } from '../state/idle.ts'
@@ -22,7 +32,9 @@ const NAV: { id: ScreenName; name: string; icon: ReactNode }[] = [
   { id: 'home', name: 'Home', icon: <HomeIcon /> },
   { id: 'lights', name: 'Lights', icon: <LightIcon /> },
   { id: 'music', name: 'Music', icon: <MusicIcon /> },
+  { id: 'weather', name: 'Weather', icon: <WeatherIcon /> },
   { id: 'traffic', name: 'Traffic', icon: <TrafficIcon /> },
+  { id: 'trivia', name: 'Trivia', icon: <TriviaIcon /> },
   { id: 'more', name: 'More', icon: <MoreIcon /> },
 ]
 
@@ -99,8 +111,12 @@ export function App() {
             <LightsScreen home={home} />
           ) : screen === 'music' ? (
             <MusicScreen home={home} />
+          ) : screen === 'weather' ? (
+            <WeatherScreen home={home} />
           ) : screen === 'traffic' ? (
             <TrafficScreen home={home} />
+          ) : screen === 'trivia' ? (
+            <TriviaScreen />
           ) : (
             <MoreScreen home={home} onClean={clean.start} />
           )}

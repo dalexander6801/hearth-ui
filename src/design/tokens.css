@@ -14,6 +14,10 @@
   --glow-ink: #3a2c10;
   --hairline: #ffffff2b;
   --well: #0000002e;
+  /* Trivia: the right answer, and a wrong pick. */
+  --right: #a8e6b8;
+  --right-ink: #12301c;
+  --wrong: #ff9d7a;
   /* Commute routes on the traffic map, in both themes. */
   --route-1: #ff9d7a;
   --route-2: #8fc1f0;
@@ -107,4 +111,8 @@
 [data-card='traffic'] {
   --c: #2f5d63;
   --a: #8fd6dc;
+}
+[data-card='trivia'] {
+  --c: #4f4590;
+  --a: #c9b8ff;
 }
